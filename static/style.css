@@ -1,0 +1,94 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #ff0000, #8b0000);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+    color:white;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+.score{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:24px;
+    color:yellow;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,120px);
+    grid-template-rows:repeat(3,120px);
+    gap:3px;
+    justify-content:center;
+    margin:20px auto;
+    box-shadow:0 0 25px rgba(255,255,255,0.7);
+}
+
+.cell{
+    width:120px;
+    height:120px;
+    background:#a00000;
+    border:2px solid #fff;
+    font-size:50px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cell:hover{
+    background:#c00000;
+}
+
+.selected{
+    background:orange !important;
+}
+
+.valid{
+    background:limegreen !important;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+.reset-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 30px;
+    background:white;
+    color:#8b0000;
+    font-size:22px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#ffd700;
+}

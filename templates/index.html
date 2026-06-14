@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hexapawn AI</title>
+
+    <style>
+
+        body{
+            background:#1e1e2f;
+            color:white;
+            font-family:Arial,sans-serif;
+            text-align:center;
+        }
+
+        h1{
+            color:#00d4ff;
+            margin-top:20px;
+        }
+
+        h3{
+            color:#bbbbbb;
+        }
+
+        table{
+            margin:auto;
+            border-collapse:collapse;
+            box-shadow:0 0 25px rgba(0,212,255,.4);
+        }
+
+        td{
+            border:2px solid #555;
+        }
+
+        button{
+            width:90px;
+            height:90px;
+            font-size:40px;
+            border:none;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        button:hover{
+            transform:scale(1.05);
+        }
+
+        .dark{
+            background:#2b2b40;
+            color:white;
+        }
+
+        .light{
+            background:#3b3b5a;
+            color:white;
+        }
+
+        .selected{
+            background:#00d4ff !important;
+        }
+
+        .move{
+            background:#00aa44 !important;
+        }
+
+        .reset{
+            margin-top:20px;
+            padding:12px 20px;
+            font-size:18px;
+            border:none;
+            border-radius:10px;
+            background:#00d4ff;
+            color:white;
+            cursor:pointer;
+        }
+
+        .winner{
+            color:#ffcc00;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>♟ HEXAPAWN AI ♟</h1>
+
+<h2>
+Player : {{ player_score }}
+|
+AI : {{ ai_score }}
+</h2>
+
+<h3>Pilih pion ♙ lalu klik kotak hijau</h3>
+
+{% if winner %}
+<h2 class="winner">{{ winner }}</h2>
+{% endif %}
+
+<table>
+
+{% for i in range(3) %}
+<tr>
+
+{% for j in range(3) %}
+
+<td>
+
+<form action="/click" method="POST">
+
+<input type="hidden" name="row" value="{{ i }}">
+<input type="hidden" name="col" value="{{ j }}">
+
+<button
+type="submit"
+
+class="
+{% if (i,j) in valid_moves %}
+move
+{% elif selected == (i,j) %}
+selected
+{% elif (i+j)%2==0 %}
+light
+{% else %}
+dark
+{% endif %}
+"
+>
+
+{% if board[i][j] == 'W' %}
+♙
+
+{% elif board[i][j] == 'B' %}
+♟
+
+{% else %}
+&nbsp;
+
+{% endif %}
+
+</button>
+
+</form>
+
+</td>
+
+{% endfor %}
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/reset">
+<button class="reset">
+🔄 Restart Game
+</button>
+</a>
+
+</body>
+</html>
